@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, measured, first person: a graduate candidate presenting herself to audit firms
+   IDEA: a professional analytics dashboard about the candidate: profile panel, overview cards, filters
+   PICTURE: an interactive career timeline 2019–2027, with a skill filter that lights up the evidence
+   COLOUR and TYPE: soft pastel-yellow ground, white cards, honey accent, near-black ink; Public Sans, Newsreader for the name
+   LAYOUT: sticky profile sidebar on the left, a column of cards on the right; stacks on phones */
+:root,:root[data-theme]{color-scheme:light;--bg:#efe5c3;--card:#fff;--ink:#1f1d18;--muted:#5c5546;--rule:#e6dbb8;--accent:#7d5c0c;--tint:#f8f0d8;--sun:#deb33a;--soft:#f3e0a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.app{max-width:1260px;margin:0 auto;padding:clamp(12px,2.4vw,28px);display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(16px,2vw,24px);align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(18px,2.4vw,26px);box-shadow:0 1px 2px rgba(60,50,20,.05)}
+.card>h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card>h2 .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.card>h2 .ic svg,.ri svg,.si svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card>h2 small{font-weight:500;font-size:13.5px;color:var(--muted);margin-left:auto}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:920px){.app{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:sticky;top:clamp(12px,2.4vw,28px);display:grid;gap:16px}
+@media(max-width:920px){.side{position:static}}
+.profile{padding-top:22px}
+.mono{width:56px;height:56px;border-radius:50%;background:var(--soft);border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:Newsreader,serif;font-weight:600;font-size:19px;margin-bottom:14px;overflow:hidden}
+.mono.photo{width:96px;height:96px;border-width:3px;padding:0}
+.mono img{width:100%;height:100%;object-fit:cover;display:block}
+.profile h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:30px;line-height:1.1}
+.profile .hl{color:var(--accent);font-weight:600;font-size:15px;margin:8px 0 0;line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:var(--card);cursor:pointer}
+.btn:hover{background:var(--tint)}
+.btn.main{background:var(--ink);color:#fff}
+.btn[hidden]{display:none}
+.glance{margin:18px 0 0;display:grid;border-top:1px solid var(--rule)}
+.glance div{padding:10px 0;border-bottom:1px solid var(--rule);position:relative}
+.glance dt{font-size:12.5px;font-weight:600;color:var(--muted)}
+.glance dd{margin:0;font-size:15px;font-weight:500;line-height:1.45}
+.nav{display:grid;gap:2px;padding:10px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;color:var(--muted)}
+.nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a[aria-current="true"]{background:var(--soft);color:var(--ink);font-weight:600}
+.nav a[aria-current="true"]::before{background:var(--accent)}
+.mnav{display:none}
+@media(max-width:920px){
+  .side .nav{display:none}
+  .mnav{display:flex;position:sticky;top:0;z-index:6;gap:4px;overflow-x:auto;padding:8px clamp(12px,2.4vw,28px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);scrollbar-width:none}
+  .mnav a{flex:none;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  .mnav a[aria-current="true"]{background:var(--ink);color:#fff}
+}
+</style>
+<nav class="mnav" aria-label="Sections" data-navlist></nav>
+<div class="app">
+<aside class="side">
+  <div class="card profile">
+    <div class="mono" id="initials" aria-hidden="true"></div>
+    <h1 data-p="name"></h1>
+    <p class="hl" data-p="headline"></p>
+    <div class="btns">
+      <a class="btn main js-mail" href="#">Email me</a>
+      <a class="btn js-li" href="#">LinkedIn</a>
+      <a class="btn js-cv" href="#" hidden>Résumé (PDF)</a>
+    </div>
+    <dl class="glance dyn" id="glance"></dl>
+  </div>
+  <nav class="card nav" aria-label="Sections" data-navlist></nav>
+</aside>
+
+<main style="display:grid;gap:clamp(16px,2vw,24px)">
+
+<style>
+.overview{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 50%,var(--tint));border-top:4px solid var(--sun)}
+.overview::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid var(--soft);box-shadow:0 0 0 30px rgba(243,224,160,.18),0 0 0 62px rgba(243,224,160,.12);pointer-events:none}
+.overview>*{position:relative;z-index:1}
+.overview .lede{font-family:Newsreader,Georgia,serif;font-size:clamp(20px,2.2vw,23px);line-height:1.45;margin:0;max-width:62ch}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--rule);font-size:14px;font-weight:600}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--soft)}
+.prose p{margin:0 0 12px;max-width:72ch}.prose p:last-of-type{margin-bottom:0}
+</style>
+<section class="card overview reveal" id="overview" data-sec="Overview">
+  <h2>Overview</h2>
+  <p class="lede" data-p="intro"></p>
+  <div class="prose dyn" id="about-text" style="margin-top:14px;color:var(--muted)"></div>
+  <span class="avail" data-p="availability"></span>
+</section>
+
+<style>
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.reasons{grid-template-columns:minmax(0,1fr)}}
+.reason{position:relative;padding:18px;border-radius:10px;background:var(--tint);border:1px solid var(--rule)}
+.ri{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;margin-bottom:10px}
+.reason h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.reason p{margin:0;font-size:15px;color:var(--muted)}
+.reasons>.add{grid-column:1/-1}
+</style>
+<section class="card reveal" id="why" data-sec="Why Audit and Risk">
+  <h2>Why Audit and Risk</h2>
+  <div class="reasons dyn" id="motivation"></div>
+</section>
+
+<style>
+.tl-scroll{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
+.tl{min-width:720px;position:relative;padding-bottom:28px}
+.tl-years{position:relative;height:24px;margin-left:104px;border-bottom:1px solid var(--rule)}
+.tl-years span{position:absolute;top:0;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-weight:600}
+.tl-lane{display:grid;grid-template-columns:104px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tl-lane>b{font-size:13px;font-weight:600;color:var(--muted);padding:12px 8px 0 0;position:sticky;left:0;z-index:2;background:var(--card)}
+.tl-track{position:relative;padding:6px 0}
+.tl-row{position:relative;height:34px}
+.tl-grid{position:absolute;inset:0 0 0 104px;pointer-events:none}
+.tl-grid i{position:absolute;top:24px;bottom:0;width:1px;background:var(--rule);opacity:.7}
+.bar{position:absolute;z-index:1;top:4px;height:26px;border:0;border-radius:6px;padding:0 8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap;display:flex;align-items:center;transition:opacity .2s,box-shadow .2s,transform .15s}
+.bar:hover{transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(60,50,20,.45)}
+.bar .in{overflow:hidden;text-overflow:ellipsis}
+.bar .out{position:absolute;top:50%;transform:translateY(-50%);color:var(--ink);font-weight:600;white-space:nowrap;background:var(--card);padding:1px 4px;border-radius:4px}
+.lane-education .bar{background:#deb33a;color:var(--ink)}
+.lane-experience .bar{background:var(--accent);color:#fff}
+.lane-leadership .bar{background:#dccd9e;color:var(--ink)}
+.lane-simulations .bar{background:#a87a1c;color:#fff}
+.lane-projects .bar{background:#5f594b;color:#fff}
+.lane-volunteering .bar{background:#a0906c;color:#fff}
+.bar.dim{opacity:.25}
+.bar.hit{box-shadow:0 0 0 2px var(--ink)}
+.today{position:absolute;z-index:0;top:24px;bottom:28px;width:0;border-left:2px dashed var(--ink);pointer-events:none}
+.today span{position:absolute;bottom:-26px;left:-24px;font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.tl-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+</style>
+<section class="card reveal" id="timeline" data-sec="Timeline">
+  <h2>Career Timeline <small>Click a bar to jump to it</small></h2>
+  <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+</section>
+
+
+<style>
+.strengths{display:grid;gap:0}
+.strengths article{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px dashed var(--rule)}
+.strengths article:first-child{border-top:0;padding-top:0}
+.si{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--sun),#c99a2e);color:var(--ink);display:grid;place-items:center}
+.strengths h3{font-size:16px;font-weight:700;margin:2px 0 2px}
+.strengths p{margin:0;color:var(--muted);font-size:15px}
+</style>
+<section class="card reveal" id="strengths" data-sec="Strengths">
+  <h2>Strengths</h2>
+  <div class="strengths dyn" id="strengths-list"></div>
+</section>
+
+<style>
+.filter{position:relative}
+.fwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.fwrap{grid-template-columns:minmax(0,1fr)}}
+.cgroups{display:grid;gap:16px}
+.cgroup h3{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.cgroup h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fpanel{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:12px;padding:22px 22px 20px;min-height:220px}
+.fpanel .fg{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--sun);padding:2px 10px;border-radius:999px}
+.fpanel h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin:10px 0 8px}
+.fpanel .fd{font-size:17px;line-height:1.6;margin:0;color:#f4efe2}
+.fpanel .fe{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.fpanel .fe b{display:block;font-size:13.5px;color:#d9d0b6;font-weight:600;margin-bottom:8px}
+.fpanel .fl{display:flex;flex-wrap:wrap;gap:8px}
+.fpanel .fl button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fpanel .fl button:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.fpanel .fx{margin-top:14px;background:none;border:0;color:#d9d0b6;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline}
+.fpanel.idle h3{font-size:24px}
+.fpanel.idle .fd{color:#d9d0b6;font-size:16px}
+.fpanel [data-p]:focus{color:var(--ink)}
+</style>
+<section class="card filter reveal" id="filter" data-sec="Skills">
+  <h2>Skills <small>Click a skill to see where I used it</small></h2>
+  <div class="fwrap">
+    <div class="cgroups" id="chips"></div>
+    <div class="fpanel dyn" id="fpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.entries{display:grid;gap:14px}
+.entry{position:relative;padding:16px 18px;border:1px solid var(--rule);border-radius:10px;transition:opacity .25s,box-shadow .25s,border-color .25s}
+.entry.dim{opacity:.35}
+.entry.hit{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+.entry.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:var(--soft)}100%{background:transparent}}
+.eh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.eh h3{font-size:17px;font-weight:700}
+.eh time{font-size:13.5px;color:var(--muted);white-space:nowrap;font-weight:500}
+.er{margin:2px 0 8px;color:var(--accent);font-weight:600;font-size:15px}
+.entry ul{margin:0;padding-left:20px;display:grid;gap:5px;max-width:76ch;font-size:15.5px}
+.entry ul:empty{display:none}
+.entry li::marker{color:var(--accent)}
+.entry li .del{position:static;display:none;margin-left:8px;width:24px;height:24px;vertical-align:middle}
+.editing .entry li .del{display:inline-flex}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border:0;background:var(--tint);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;min-height:28px}
+.tag:hover,.tag.on{background:var(--soft);color:var(--ink)}
+.tagedit{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.badge{display:none}
+.status{display:none}
+/* Education: a vertical rail */
+#education .entries{gap:0;position:relative;padding-left:26px}
+#education .entries::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--soft)}
+#education .entry{border:0;border-radius:0;padding:4px 0 18px}
+#education .entry::before{content:"";position:absolute;left:-25px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+#education .entry:first-child::before{background:var(--sun)}
+/* Experience: cards with a company badge */
+#experience .entry{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 16px;border-left:4px solid var(--accent)}
+#experience .entry>*:not(.badge):not(.del){grid-column:2}
+#experience .badge{display:grid;grid-row:1/span 6;width:48px;height:48px;border-radius:12px;background:var(--ink);color:var(--sun);place-items:center;font-weight:700;font-size:17px}
+/* Job simulations: certificate cards */
+#simulations .entries{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#simulations .entries>.add{grid-column:1/-1}
+#simulations .entry{border:1.5px dashed #c99a2e;background:linear-gradient(180deg,var(--tint),var(--card) 60%);padding-top:34px}
+#simulations .entry::before{content:"Job simulation";position:absolute;top:0;left:16px;background:#a87a1c;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:0 0 6px 6px}
+/* Leadership: tinted panels */
+#leadership .entry{border:0;background:var(--tint);border-radius:0 10px 10px 0;box-shadow:inset 4px 0 0 #dccd9e}
+/* Projects: status and tinted header */
+#projects .entry{padding-top:0;overflow:hidden;display:flex;flex-direction:column}
+#projects .entry>*{order:2}
+#projects .entry>.eh{order:0}
+#projects .entry>.status{order:1;align-self:flex-start}
+#projects .entry .eh{margin:0 -18px 10px;padding:12px 18px;background:linear-gradient(90deg,var(--ink),#3a352a);color:#fff}
+#projects .entry .eh time{color:#d9d0b6}
+#projects .status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);margin-bottom:6px}
+#projects .status.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#c99a2e;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+/* Volunteering: compact tiles */
+#volunteering .entries{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#volunteering .entries>.add{grid-column:1/-1}
+#volunteering .entry{border-top:4px solid #a0906c;display:flex;flex-direction:column}
+#volunteering .entry .eh{flex-direction:column;gap:2px}
+#volunteering .entry .eh h3::before{content:"♥";color:#a0906c;margin-right:8px;font-size:14px}
+#volunteering .entry ul{font-size:15px}
+</style>
+<section class="card reveal" id="education" data-sec="Education">
+  <h2>Education</h2>
+  <div class="entries dyn" id="education-list"></div>
+</section>
+<section class="card reveal" id="experience" data-sec="Experience">
+  <h2>Experience</h2>
+  <div class="entries dyn" id="experience-list"></div>
+</section>
+<section class="card reveal" id="simulations" data-sec="Job Simulations">
+  <h2>Job simulations <small>Professional development</small></h2>
+  <div class="entries dyn" id="simulations-list"></div>
+</section>
+<section class="card reveal" id="leadership" data-sec="Leadership">
+  <h2>Leadership and activities</h2>
+  <div class="entries dyn" id="leadership-list"></div>
+</section>
+<section class="card reveal" id="projects" data-sec="Projects">
+  <h2>Projects</h2>
+  <div class="entries dyn" id="projects-list"></div>
+</section>
+<section class="card reveal" id="volunteering" data-sec="Volunteering">
+  <h2>Volunteering</h2>
+  <div class="entries dyn" id="volunteering-list"></div>
+</section>
+
+<style>
+.awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.awards li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px 18px;border:1px solid var(--rule);border-radius:12px;background:linear-gradient(180deg,var(--tint),var(--card));position:relative}
+.awards li::before{content:"";width:56px;height:56px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);box-shadow:0 6px 14px -8px rgba(60,50,20,.6);margin-bottom:6px}
+.awards li.ed{grid-column:1/-1;border:0;background:none;padding:0;align-items:flex-start}
+.awards li.ed::before{display:none}
+.awards li.medal-gold::before{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0b52c 55%,#a87a10);border-color:#8a6712}
+.awards li.medal-silver::before{background:radial-gradient(circle at 35% 30%,#ffffff,#c4c8cf 55%,#868c96);border-color:#6f747c}
+.awards li.medal-bronze::before{background:radial-gradient(circle at 35% 30%,#f6d0a8,#c07a3c 55%,#7e4a1e);border-color:#7e4a1e}
+.awards b{font-weight:600;font-size:15px;line-height:1.4}
+.awards time{color:var(--muted);font-size:13.5px;white-space:nowrap}
+</style>
+<section class="card reveal" id="awards" data-sec="Awards">
+  <h2>Awards</h2>
+  <ul class="awards dyn" id="awards-list"></ul>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:center;background:var(--ink);color:#fff;border-color:var(--ink)}
+.contact h2{font-size:24px;font-weight:700}
+.contact p{margin:8px 0 0;color:#d9d3c2;max-width:56ch}
+.contact .btn{border-color:#fff;background:transparent;color:#fff}
+.contact .btn.main{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.contact .btns{margin-top:0}
+.sig{margin-top:12px;font-size:14px;color:#d9d3c2;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:4px 4px 12px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card contact reveal" id="contact" data-sec="Contact">
+  <div><h2 data-p="contactTitle"></h2><p data-p="contactText"></p></div>
+  <div>
+    <div class="btns">
+      <a class="btn main js-mail" href="#">Email me</a>
+      <a class="btn js-li" href="#">LinkedIn</a>
+      <a class="btn js-cv" href="#" hidden>Résumé (PDF)</a>
+    </div>
+    <div class="sig"><span data-p="email"></span><br><span data-p="linkedin"></span></div>
+  </div>
+</section>
+<footer class="foot"><span>© 2026 <span data-p="name"></span></span><span>Last updated <span data-p="updated"></span></span></footer>
+</main>
+</div>
+
+<style>
+.top{position:fixed;right:18px;bottom:18px;z-index:15;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:inherit;font-size:20px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.top.show{opacity:1;pointer-events:auto;transform:none}
+.editing .top{bottom:110px}
+/* Editing mode, only visible when the address ends in #edit */
+.bar-ed{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;width:min(780px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);gap:10px 14px;align-items:center;flex-wrap:wrap}
+.editing .bar-ed{display:flex}
+.bar-ed p{margin:0;flex:1 1 220px;font-size:14px}
+.bar-ed button{min-height:44px;padding:0 16px;border-radius:6px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--sun);color:#1f1d18}
+.bar-ed button.ghost{background:none;color:#fff;border:1px solid #fff}
+.editing [data-p]{outline:1.5px dashed transparent;outline-offset:3px;border-radius:2px;cursor:text;transition:outline-color .15s}
+.editing [data-p]:hover{outline-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.editing [data-p]:focus{outline:2px solid var(--accent);background:var(--tint);color:var(--ink)}
+.editing [data-p]:empty::before{content:"(empty, click to type)";color:var(--muted);font-style:italic}
+.ed{display:none}
+.editing .ed{display:inline-flex}
+.add{margin-top:10px;min-height:38px;padding:0 14px;border-radius:6px;border:1.5px dashed var(--accent);background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer;align-items:center;justify-self:start}
+.del{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;align-items:center;justify-content:center}
+.editing .app{padding-bottom:140px}
+.editing .js-cv[hidden]{display:inline-flex;opacity:.45}
+.editing .reveal{opacity:1;transform:none}
+</style>
+<button class="top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<div class="bar-ed" role="region" aria-label="Editing tools">
+  <p><b>Editing mode.</b> Click any text to change it. Put <b>**two asterisks**</b> around words to make them bold. Your draft saves in this browser.</p>
+  <button type="button" id="save">Download updated file</button>
+  <button type="button" class="ghost" id="copyHtml">Copy HTML</button>
+  <button type="button" class="ghost" id="discard">Discard draft</button>
+  <button type="button" class="ghost" id="exit">Exit</button>
+</div>
+
+<script>
+/* ============================================================
+   EDIT YOUR CONTENT HERE
+   Change the text between the quotes, then save the file.
+   Or open your site with #edit at the end of the address
+   (for example yourname.github.io/#edit) to edit it visually.
+   - "tags" on each entry feed the "Explore by skill" filter.
+   - "dates" feed the career timeline (e.g. "May 2025 – Aug 2025").
+   - To show your photo, upload a square photo named photo.jpg to the
+     repository. If it is missing, your initials are shown instead.
+   - To add a résumé button, upload your PDF to the repository
+     and set "resumeUrl" to its file name, e.g. "resume.pdf".
+   ============================================================ */
+const CONTENT = /*CONTENT*/{
+  "name": "Thing Wan Jie",
+  "headline": "Aspiring Audit, Technology Audit and Risk Consulting Professional",
+  "intro": "I am a final-year Biomedical Engineering undergraduate at the National University of Singapore, with a Second Major in Life Sciences. I bring hands-on experience conducting risk assessments and digitising compliance processes in Nestlé's Safety, Health and Environment team, and exposure to IT controls and financial risk through the EY and Goldman Sachs job simulations.",
+  "availability": "Open to graduate roles · Available from July 2027",
+  "email": "thingwanjie@gmail.com",
+  "linkedin": "www.linkedin.com/in/wanjiething",
+  "resumeUrl": "",
+  "photoUrl": "photo.jpg",
+  "updated": "December 2026",
+  "glance": [
+    {
+      "label": "Based in",
+      "value": "Singapore"
+    },
+    {
+      "label": "Education",
+      "value": "B.Eng (Biomedical Engineering), NUS"
+    },
+    {
+      "label": "Graduating",
+      "value": "July 2027"
+    },
+    {
+      "label": "Seeking",
+      "value": "Graduate roles in audit, technology audit and risk consulting"
+    }
+  ],
+  "about": [
+    "My engineering training taught me to approach problems systematically: understand how a system works, test where it can fail, and document what I find. At Nestlé, I applied this approach in the Safety, Health and Environment team, conducting risk assessments on production and engineering processes, consolidating dispersed departmental information and digitising compliance-related processes."
+  ],
+  "strengths": [
+    {
+      "title": "Process digitisation",
+      "text": "Turning manual processes into reliable digital tools using Power BI and Power Apps."
+    },
+    {
+      "title": "Regulated-industry perspective",
+      "text": "An engineering background where safety, testing and reliability are essential, with exposure to IT controls and financial risk."
+    },
+    {
+      "title": "Leadership and coordination",
+      "text": "Two years as Floor Leader at NUS Helix House and Orientation Programme Director in 2025."
+    },
+    {
+      "title": "Initiative",
+      "text": "At Nestlé, I helped initiate the development of a Power BI dashboard for my supervisor, centralising dispersed departmental information. I also completed the EY Technology Risk and Goldman Sachs Risk job simulations on my own initiative to build knowledge of IT and financial risk ahead of my move into audit."
+    },
+    {
+      "title": "Teamwork",
+      "text": "Contributed to team results in sport, including Gold at the NUS Inter-Faculty Games 2025 and Silver in Women's Team Bowling at the POL-ITE Games, and supported communication within the SHE team at Nestlé."
+    },
+    {
+      "title": "Adaptability",
+      "text": "Completed a semester exchange at Newcastle University in the United Kingdom, adjusting to a new academic system and environment, and am now applying the same adaptability to my transition from engineering into audit."
+    }
+  ],
+  "experience": [
+    {
+      "org": "Nestlé",
+      "role": "Safety, Health and Environment (SHE) Intern",
+      "dates": "May 2025 – Aug 2025",
+      "tags": "Risk assessment, Hazard identification, Compliance, Power BI, Power Apps, PowerPoint, Data analytics, Process digitisation, Testing, Stakeholder communication, Initiative",
+      "bullets": [
+        "Centralised previously dispersed departmental information into a single Power BI dashboard, simplifying information retrieval for the SHE department.",
+        "Developed and tested Power Apps solutions to streamline file navigation and digitise mandatory training attendance tracking for over 100 employees; solutions were well received by users and management.",
+        "Prepared and delivered 12 weekly technical presentations to supervisors and managers, highlighting process risks and improvement opportunities to support management decisions.",
+        "Conducted risk assessments on production and engineering processes and reviewed over 200 risk assessment documents to verify that hazards were correctly identified and classified."
+      ]
+    },
+    {
+      "org": "SenzeHub",
+      "role": "Biomedical Engineering Intern",
+      "dates": "Oct 2022 – Feb 2023",
+      "tags": "Testing, User research, Healthcare",
+      "bullets": [
+        "Developed a gamified healthcare solution promoting the physical and mental well-being of elderly users through interactive engagement.",
+        "Conducted two user-testing sessions with elderly participants, using their feedback to enhance accessibility and engagement."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "org": "Electrohydraulic Soft Robotic Peristalsis Simulators",
+      "role": "Ongoing project",
+      "dates": "Aug 2026 – Apr 2027",
+      "tags": "Problem solving, Healthcare",
+      "bullets": [
+        "Developing an intestinal model simulator that integrates HASEL (electrohydraulic) actuators to replicate peristaltic motion and bolus transport.",
+        "Will simulate diseased conditions by adjusting actuator parameters, such as contraction magnitude and speed, and analyse how these changes affect bolus transport.",
+        "Currently integrating origami actuators with EFRA actuators to build the prototype."
+      ]
+    },
+    {
+      "org": "Gamification for a Sustainable Rehabilitation Experience",
+      "role": "Final Year Project at SenzeHub",
+      "dates": "Oct 2022 – Feb 2023",
+      "tags": "Programming, Unity and Leap Motion, Healthcare",
+      "bullets": [
+        "Coded an online game integrating Unity and a Leap Motion Controller to support hand rehabilitation exercises for elderly users.",
+        "Awarded Bronze at the Singapore Polytechnic Engineering Show 2023 as my Final Year Project."
+      ]
+    }
+  ],
+  "simulations": [
+    {
+      "org": "EY",
+      "role": "Technology Risk Job Simulation, Forage",
+      "dates": "Nov 2026",
+      "tags": "IT controls, Internal controls, Risk assessment, Professional scepticism, Initiative",
+      "bullets": [
+        "Evaluated simulated IT risks and internal controls, applying professional scepticism and probing techniques to examine IT change management processes."
+      ]
+    },
+    {
+      "org": "Goldman Sachs",
+      "role": "Risk Job Simulation, Forage",
+      "dates": "Nov 2026",
+      "tags": "Risk assessment, Financial risk, Initiative",
+      "bullets": [
+        "Classified real-world scenarios into core financial risk categories (market, credit, liquidity, operational and model risk) and proposed mitigation strategies."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "org": "National University of Singapore",
+      "role": "Bachelor of Engineering (Biomedical Engineering), Second Major in Life Sciences",
+      "dates": "Aug 2023 – Jul 2027 (Expected)",
+      "tags": "Programming, Healthcare, Leadership, Data analytics, Compliance",
+      "bullets": [
+        "Relevant modules: Decision Analytics using Spreadsheets (DAO1704X), Legal Environment of Business (BSP1702X)",
+        "Floor Leader (2024, 2025) and Orientation Programme Director (2025), NUS Helix House",
+        "Gold Award, NUS Inter-Faculty Games (CDE)"
+      ]
+    },
+    {
+      "org": "Newcastle University, United Kingdom",
+      "role": "Semester Exchange Programme, School of Biomedical, Nutritional and Sport Sciences",
+      "dates": "Jan 2026 – Jun 2026",
+      "tags": "Adaptability, Healthcare",
+      "bullets": []
+    },
+    {
+      "org": "Singapore Polytechnic",
+      "role": "Diploma in Electrical and Electronic Engineering (Biomedical Engineering Specialisation)",
+      "dates": "Apr 2019 – May 2023",
+      "tags": "Programming, Problem solving, Leadership",
+      "bullets": [
+        "Cumulative GPA: 3.6 / 4.0",
+        "Training Coordinator, Singapore Polytechnic Bowling Club",
+        "Silver Award, POL-ITE Games 2022 and 2023 (Women's Team Bowling)",
+        "Bronze Award, Singapore Polytechnic Engineering Show 2023 (Final Year Project)"
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "org": "NUS Helix House",
+      "role": "Floor Leader (2024, 2025) · Orientation Programme Director (2025)",
+      "dates": "2024 – 2025",
+      "tags": "Leadership, Teamwork, Stakeholder communication",
+      "bullets": [
+        "Served as the key point of contact for 15 residents, addressing concerns and maintaining a positive living environment.",
+        "Directed the 2025 Helix House Orientation Programme, coordinating people, logistics and timelines."
+      ]
+    },
+    {
+      "org": "NUS Biomedical Engineering Club",
+      "role": "Programme Member",
+      "dates": "2024",
+      "tags": "Teamwork, Event planning",
+      "bullets": [
+        "Organised activities for club members and Biomedical Engineering students throughout the academic year."
+      ]
+    },
+    {
+      "org": "Singapore Polytechnic Bowling Club",
+      "role": "Training Coordinator",
+      "dates": "Apr 2022 – Feb 2023",
+      "tags": "Leadership, Teamwork, Event planning",
+      "bullets": [
+        "Coordinated training sessions for more than 50 club members, ensuring that each session ran smoothly."
+      ]
+    }
+  ],
+  "volunteering": [
+    {
+      "org": "The Great British Farm-Fest",
+      "role": "Volunteer",
+      "dates": "May 2026",
+      "tags": "Event planning, Teamwork, Stakeholder communication",
+      "bullets": [
+        "Coordinated with the event operations and logistics teams to ensure the smooth running of Farm-Fest.",
+        "Engaged with visitors and provided support to create a positive and welcoming event experience."
+      ]
+    },
+    {
+      "org": "Families for Life Council",
+      "role": "Family Ambassador",
+      "dates": "Apr 2025",
+      "tags": "Stakeholder communication, Event planning",
+      "bullets": [
+        "Assisted with registration and encouraged more than 50 families to share their stories for the Real Families, Real Stories initiative.",
+        "Promoted Families for Life (FFL) activities and programmes, and assisted with other activities and games."
+      ]
+    },
+    {
+      "org": "Team Nila",
+      "role": "Volunteer, Singapore Athletics National School Games (Secondary)",
+      "dates": "Apr 2025",
+      "tags": "Attention to detail, Teamwork, Event planning",
+      "bullets": [
+        "Assisted in running the B-Division Girls' high jump event.",
+        "Ensured the competition ran smoothly by accurately updating scores on the scoreboard and overseeing post-event clean-up of the area."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Gold Award, NUS Inter-Faculty Games (CDE)",
+      "year": "2025"
+    },
+    {
+      "title": "Bronze Award, Singapore Polytechnic Engineering Show (FYP)",
+      "year": "2023"
+    },
+    {
+      "title": "Silver Award, POL-ITE Games, Women's Team Bowling",
+      "year": "2022, 2023"
+    }
+  ],
+  "motivation": [
+    {
+      "title": "A deliberate choice",
+      "text": "I have a strong and genuine interest in audit and risk, and pursuing it is a deliberate choice. Each experience so far, from testing a healthcare solution with elderly users at SenzeHub to digitising processes at Nestlé and completing the EY and Goldman Sachs risk simulations, has strengthened my conviction that this is the field in which I want to build my career."
+    },
+    {
+      "title": "Healthcare and life sciences",
+      "text": "I am especially drawn to audit work in healthcare and life sciences, where reliable systems, accurate data and sound controls matter greatly, and where my biomedical engineering background gives me useful context."
+    },
+    {
+      "title": "Eager to learn",
+      "text": "I am eager and willing to learn. Moving from engineering means mastering new disciplines, and I am committed to learning them thoroughly: audit methodology, accounting concepts and IT controls. I welcome feedback and I will keep learning and growing each day."
+    },
+    {
+      "title": "Engineering habits",
+      "text": "I will bring the habits engineering has given me: questioning assumptions, testing how things can fail, and documenting findings clearly."
+    }
+  ],
+  "contactTitle": "Contact",
+  "contactText": "I welcome graduate opportunities in audit, technology audit and risk consulting. Please feel free to contact me by email or LinkedIn.",
+  "skillGroups": [
+    "Data and digital tools",
+    "Risk and controls",
+    "Professional skills",
+    "Industry and users",
+    "Languages"
+  ],
+  "skillInfo": {
+    "Power BI": {
+      "group": "Data and digital tools",
+      "desc": "Building dashboards that bring scattered data together into one clear view for decision-makers."
+    },
+    "Power Apps": {
+      "group": "Data and digital tools",
+      "desc": "Creating low-code apps that replace manual tracking and make information easier to find."
+    },
+    "Excel": {
+      "group": "Data and digital tools",
+      "desc": "Microsoft Excel for organising, tracking and analysing data."
+    },
+    "PowerPoint": {
+      "group": "Data and digital tools",
+      "desc": "Preparing clear presentation updates that summarise key information for a team."
+    },
+    "Word": {
+      "group": "Data and digital tools",
+      "desc": "Microsoft Word for reports and documentation."
+    },
+    "Data analytics": {
+      "group": "Data and digital tools",
+      "desc": "Bringing data together and analysing it with Power BI, Excel and Python to support decisions."
+    },
+    "Process digitisation": {
+      "group": "Data and digital tools",
+      "desc": "Turning manual or scattered processes into reliable digital workflows."
+    },
+    "Programming": {
+      "group": "Data and digital tools",
+      "desc": "Writing code in Python, C and C++ through engineering coursework."
+    },
+    "Unity and Leap Motion": {
+      "group": "Data and digital tools",
+      "desc": "Building interactive applications with the Unity game engine and the Leap Motion hand-tracking controller."
+    },
+    "IT controls": {
+      "group": "Risk and controls",
+      "desc": "Understanding how IT general controls, such as change management, protect systems and data."
+    },
+    "Internal controls": {
+      "group": "Risk and controls",
+      "desc": "Evaluating whether controls are designed and operating to manage the risks they address."
+    },
+    "Risk assessment": {
+      "group": "Risk and controls",
+      "desc": "Identifying, classifying and prioritising risks and proposing ways to mitigate them."
+    },
+    "Hazard identification": {
+      "group": "Risk and controls",
+      "desc": "Spotting hazards in production and engineering processes and recommending control measures."
+    },
+    "Financial risk": {
+      "group": "Risk and controls",
+      "desc": "Recognising market, credit, liquidity, operational and model risk in real-world scenarios."
+    },
+    "Professional scepticism": {
+      "group": "Risk and controls",
+      "desc": "Questioning information and probing processes rather than taking them at face value."
+    },
+    "Compliance": {
+      "group": "Risk and controls",
+      "desc": "Supporting processes that keep mandatory requirements, such as training records, complete and up to date."
+    },
+    "Testing": {
+      "group": "Risk and controls",
+      "desc": "Checking that solutions work as intended, and refining them based on what testing reveals."
+    },
+    "Stakeholder communication": {
+      "group": "Professional skills",
+      "desc": "Presenting information clearly and keeping teams and residents informed."
+    },
+    "Attention to detail": {
+      "group": "Professional skills",
+      "desc": "Recording information accurately and checking work carefully, so that results can be relied on."
+    },
+    "Leadership": {
+      "group": "Professional skills",
+      "desc": "Taking responsibility for people, programmes and outcomes."
+    },
+    "Teamwork": {
+      "group": "Professional skills",
+      "desc": "Working towards shared goals with others, in projects, committees and sport."
+    },
+    "Initiative": {
+      "group": "Professional skills",
+      "desc": "Starting improvements and building new knowledge without waiting to be asked."
+    },
+    "Adaptability": {
+      "group": "Professional skills",
+      "desc": "Adjusting quickly to new environments, systems and disciplines."
+    },
+    "Problem solving": {
+      "group": "Professional skills",
+      "desc": "Breaking down technical problems and delivering working solutions."
+    },
+    "Event planning": {
+      "group": "Professional skills",
+      "desc": "Planning and running activities for student communities."
+    },
+    "Healthcare": {
+      "group": "Industry and users",
+      "desc": "Understanding the healthcare and life sciences context, where reliability and safety are critical."
+    },
+    "User research": {
+      "group": "Industry and users",
+      "desc": "Testing with real users and turning their feedback into improvements."
+    },
+    "English (Fluent)": {
+      "group": "Languages",
+      "desc": "Fluent in English."
+    },
+    "Chinese (Fluent)": {
+      "group": "Languages",
+      "desc": "Fluent in Chinese."
+    },
+    "German (Basic)": {
+      "group": "Languages",
+      "desc": "Basic proficiency in German."
+    }
+  }
+}/*END*/;
+/* ===================== END OF CONTENT ===================== */
+
+{
+  const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const KEY = 'portfolio-dashboard-draft';
+  const ICON = {
+    overview: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    why: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    timeline: '<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>',
+    strengths: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    filter: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    education: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    simulations: '<rect x="4" y="3" width="16" height="12" rx="2"/><circle cx="12" cy="17" r="3"/><path d="M10 19.5V22l2-1 2 1v-2.5"/>',
+    leadership: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    projects: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+    volunteering: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    awards: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/>',
+    refresh: '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.strengths}</svg>`;
+  const pick = (text, rules, fallback) => { const t = plain(text).toLowerCase(); for (const [re, k] of rules) if (re.test(t)) return k; return fallback; };
+  const STRENGTH_ICONS = [[/digit|process|tool/, 'filter'], [/regulat|industry|control/, 'shield'], [/lead|coordinat/, 'leadership'], [/initiat/, 'bulb'], [/team/, 'users'], [/adapt/, 'refresh']];
+  const REASON_ICONS = [[/choice|deliberate|why/, 'why'], [/health|life science/, 'pulse'], [/learn|eager/, 'book'], [/habit|engineer/, 'search']];
+  const LANES = [['education', 'Education'], ['experience', 'Experience'], ['projects', 'Projects'], ['leadership', 'Leadership'], ['volunteering', 'Volunteering'], ['simulations', 'Simulations']];
+  const NAV = [['overview', 'Overview'], ['why', 'Why Audit and Risk'], ['timeline', 'Timeline'], ['strengths', 'Strengths'], ['filter', 'Skills'], ['education', 'Education'], ['experience', 'Experience'], ['leadership', 'Leadership'], ['projects', 'Projects'], ['volunteering', 'Volunteering'], ['awards', 'Awards'], ['contact', 'Contact']];
+  let data = JSON.parse(JSON.stringify(CONTENT));
+  let active = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const plain = (s) => String(s ?? '').replace(/\*\*/g, '');
+  function get(path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), data); }
+  function set(path, v) { const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], data)[last] = v; }
+  const display = (p) => fmt(get(p) ?? '');
+  const f = (path, tag = 'span', cls = '') => `<${tag} data-p="${path}"${cls ? ` class="${cls}"` : ''}>${display(path)}</${tag}>`;
+  const del = (path) => `<button type="button" class="del ed" data-del="${path}" aria-label="Remove">×</button>`;
+  const add = (path, kind, label = '+ Add') => `<button type="button" class="add ed" data-add="${path}" data-kind="${kind}">${label}</button>`;
+  const tagsOf = (e) => plain(e.tags).split(',').map((t) => t.trim()).filter(Boolean);
+  const editing = () => document.body.classList.contains('editing');
+
+  const blanks = {
+    glance: { label: 'Label', value: 'Value' },
+    text: 'New paragraph.',
+    strength: { title: 'New strength', text: 'Describe it.' },
+    reason: { title: 'New reason', text: 'Explain it.' },
+    entry: { org: 'Organisation', role: 'Role', dates: 'Jan 2026 – Jun 2026', tags: '', bullets: ['What you did.'] },
+    bullet: 'What you did.',
+    skill: { group: 'Group', items: 'Skills' },
+    award: { title: 'New award', year: 'Year' },
+  };
+
+  /* ---------- dates → months, for the timeline ---------- */
+  const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  function span(text) {
+    const toks = []; let pending = [];
+    for (const m of String(text).matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?|\b((?:19|20)\d{2})\b/gi)) {
+      if (m[1]) pending.push(MON[m[1].toLowerCase()]);
+      else { const y = +m[2]; if (pending.length) { pending.forEach((mo) => toks.push({ y, m: mo })); pending = []; } else toks.push({ y, m: null }); }
+    }
+    if (!toks.length) return null;
+    const a = toks[0], b = toks[toks.length - 1];
+    const s = a.y * 12 + (a.m ?? 0);
+    let e = toks.length === 1 && a.m != null ? s + 1 : b.y * 12 + (b.m ?? 11) + 1;
+    if (e <= s) e = s + 1;
+    return { s, e };
+  }
+
+  function timeline() {
+    const items = [];
+    LANES.forEach(([k]) => (data[k] || []).forEach((e, i) => { const sp = span(plain(e.dates)); if (sp) items.push({ lane: k, key: `${k}-${i}`, label: plain(e.org), tags: tagsOf(e), ...sp }); }));
+    const all = items.flatMap((x) => [x.s, x.e]);
+    const now = new Date(); const nowV = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31;
+    const y0 = Math.min(2019, ...all.map((v) => Math.floor(v / 12)));
+    const y1 = Math.max(2027, ...all.map((v) => Math.ceil(v / 12) - 1));
+    const min = y0 * 12, max = (y1 + 1) * 12;
+    const pct = (v) => ((v - min) / (max - min)) * 100;
+    let years = '', grid = '';
+    for (let y = y0; y <= y1; y++) { years += `<span style="left:${pct(y * 12 + 6)}%">${y}</span>`; grid += `<i style="left:${pct(y * 12)}%"></i>`; }
+    const trackPx = Math.max(616, ($('tl').clientWidth || 720) - 104);
+    let lanes = '';
+    LANES.forEach(([k, name]) => {
+      const list = items.filter((x) => x.lane === k).sort((a, b) => a.s - b.s);
+      if (!list.length) return;
+      const rows = [];
+      const mpp = (max - min) / trackPx;
+      list.forEach((x) => {
+        const barPx = (x.e - x.s) / mpp, need = x.label.length * 7.2 + 20;
+        const foot = barPx >= need || barPx >= 110 ? x.e + 1 : x.e + (need + 12) * mpp;
+        let r = rows.findIndex((end) => end <= x.s); if (r < 0) { r = rows.length; rows.push(0); } rows[r] = foot; x.row = r;
+      });
+      let html = '';
+      for (let r = 0; r < rows.length; r++) {
+        html += '<div class="tl-row">' + list.filter((x) => x.row === r).map((x) => {
+          const l = pct(x.s), w = Math.max(pct(x.e) - l, 0.9);
+          const px = (w / 100) * trackPx;
+          const inside = px >= x.label.length * 7.2 + 20 || px >= 110;
+          const out = inside ? '' : (l + w < 78 ? `<span class="out" style="left:calc(100% + 6px)">${esc(x.label)}</span>` : `<span class="out" style="right:calc(100% + 6px)">${esc(x.label)}</span>`);
+          return `<button type="button" class="bar" style="left:${l}%;width:${w}%" data-go="${x.key}" data-tags="${esc(x.tags.join('|').toLowerCase())}" title="${esc(x.label)}">${inside ? `<span class="in">${esc(x.label)}</span>` : ''}${out}</button>`;
+        }).join('') + '</div>';
+      }
+      lanes += `<div class="tl-lane lane-${k}"><b>${name}</b><div class="tl-track">${html}</div></div>`;
+    });
+    const t = nowV >= min && nowV <= max ? `<div class="today" style="left:calc(104px + (100% - 104px) * ${pct(nowV) / 100})"><span>Today</span></div>` : '';
+    $('tl').innerHTML = `<div class="tl-years">${years}</div><div class="tl-grid">${grid}</div>${lanes}${t}`;
+  }
+
+  function entries(key) {
+    return (data[key] || []).map((e, i) => {
+      const tags = tagsOf(e);
+      const tagHtml = editing()
+        ? `<p class="tagedit">Skill tags (comma separated): ${f(`${key}.${i}.tags`)}</p>`
+        : (tags.length ? `<div class="tags">${tags.map((t) => `<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '');
+      const ini = plain(e.org).replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter((w) => w && !/^(of|the|for|and|a)$/i.test(w)).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+      const sp = span(plain(e.dates)); const nowM = new Date().getFullYear() * 12 + new Date().getMonth();
+      const st = !sp ? '' : sp.s > nowM ? '<span class="status">Upcoming</span>' : sp.e > nowM ? '<span class="status live">In progress</span>' : '<span class="status">Completed</span>';
+      return `<article class="entry" data-key="${key}-${i}" data-tags="${esc(tags.join('|').toLowerCase())}">${del(`${key}.${i}`)}<span class="badge" aria-hidden="true">${esc(ini)}</span>
+        ${st}<div class="eh">${f(`${key}.${i}.org`, 'h3')}${f(`${key}.${i}.dates`, 'time')}</div>
+        ${f(`${key}.${i}.role`, 'p', 'er')}
+        <ul>${(e.bullets || []).map((b, j) => `<li>${f(`${key}.${i}.bullets.${j}`)}${del(`${key}.${i}.bullets.${j}`)}</li>`).join('')}</ul>
+        ${add(`${key}.${i}.bullets`, 'bullet', '+ Add bullet')}${tagHtml}</article>`;
+    }).join('') + add(key, 'entry', '+ Add entry');
+  }
+
+  function infoFor(name) {
+    const map = data.skillInfo || {};
+    const key = Object.keys(map).find((k) => k.toLowerCase() === String(name).toLowerCase());
+    return key ? { key, ...map[key] } : null;
+  }
+  function allTags() {
+    const seen = new Map();
+    ['experience', 'projects', 'simulations', 'education', 'leadership', 'volunteering'].forEach((k) => (data[k] || []).forEach((e) => tagsOf(e).forEach((t) => { const id = t.toLowerCase(); if (!seen.has(id)) seen.set(id, t); })));
+    Object.keys(data.skillInfo || {}).forEach((t) => { const id = t.toLowerCase(); if (!seen.has(id)) seen.set(id, t); });
+    return seen;
+  }
+  function chips() {
+    const seen = allTags();
+    if (active && !seen.has(active)) active = null;
+    const order = [...(data.skillGroups || []), 'Other skills'];
+    const groups = new Map(order.map((g) => [g, []]));
+    seen.forEach((t, id) => { const g = infoFor(t)?.group; (groups.get(g) || groups.get('Other skills')).push([id, t]); });
+    $('chips').innerHTML = [...groups].filter(([, list]) => list.length).map(([g, list]) =>
+      `<div class="cgroup"><h3>${esc(g)}</h3><div class="chips">${list.map(([id, t]) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${active === id}">${esc(t)}</button>`).join('')}</div></div>`).join('');
+  }
+
+  function applyFilter() {
+    const hits = [];
+    document.querySelectorAll('.entry[data-tags]').forEach((el) => {
+      const hit = !!active && el.dataset.tags.split('|').includes(active);
+      el.classList.toggle('hit', hit); el.classList.toggle('dim', !!active && !hit);
+      if (hit) hits.push({ key: el.dataset.key, org: el.querySelector('.eh h3')?.textContent || '', sec: el.closest('section').dataset.sec });
+    });
+    document.querySelectorAll('.bar').forEach((el) => {
+      const hit = !!active && el.dataset.tags.split('|').includes(active);
+      el.classList.toggle('hit', hit); el.classList.toggle('dim', !!active && !hit);
+    });
+    document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.tag || '').toLowerCase() === (active || ''))));
+    document.querySelectorAll('.tag').forEach((c) => c.classList.toggle('on', c.dataset.tag.toLowerCase() === active));
+    const panel = $('fpanel');
+    if (!active) {
+      panel.className = 'fpanel dyn idle';
+      panel.innerHTML = '<span class="fg">Interactive</span><h3>Select a skill</h3><p class="fd">Choose any skill on the left to see what it means and exactly where I have used it. Matching entries are also highlighted below and on the career timeline.</p>';
+      return;
+    }
+    const name = allTags().get(active) || active;
+    let info = infoFor(name);
+    if (!info && editing()) { (data.skillInfo ||= {})[name] = { group: 'Other skills', desc: '' }; info = infoFor(name); }
+    const desc = editing() && info ? f(`skillInfo.${info.key}.desc`, 'p', 'fd') : `<p class="fd">${fmt(info?.desc || '')}</p>`;
+    const grp = editing() && info ? `<span class="fg" data-p="skillInfo.${info.key}.group">${esc(info.group)}</span>` : `<span class="fg">${esc(info?.group || 'Skill')}</span>`;
+    panel.className = 'fpanel dyn';
+    panel.innerHTML = `${grp}<h3>${esc(name)}</h3>${desc}
+      ${hits.length ? `<div class="fe"><b>Evidenced in ${hits.length} ${hits.length === 1 ? 'place' : 'places'}</b>
+      <div class="fl">${hits.map((h) => `<button type="button" data-go="${h.key}">${esc(h.org)} · ${esc(h.sec)}</button>`).join('')}</div></div>` : '<div class="fe"><b>Part of my toolkit</b></div>'}
+      <button type="button" class="fx chip-clear">Clear selection</button>`;
+    setEditable();
+  }
+
+  function render() {
+    $('glance').innerHTML = (data.glance || []).map((g, i) => `<div>${del(`glance.${i}`)}${f(`glance.${i}.label`, 'dt')}${f(`glance.${i}.value`, 'dd')}</div>`).join('') + add('glance', 'glance');
+    $('motivation').innerHTML = (data.motivation || []).map((m, i) => `<article class="reason">${del(`motivation.${i}`)}<div class="ri">${svg(pick(m.title + ' ' + m.text, REASON_ICONS, 'why'))}</div>${f(`motivation.${i}.title`, 'h3')}${f(`motivation.${i}.text`, 'p')}</article>`).join('') + add('motivation', 'reason', '+ Add reason');
+    $('about-text').innerHTML = (data.about || []).map((t, i) => `<p style="position:relative">${f(`about.${i}`)}${del(`about.${i}`)}</p>`).join('') + add('about', 'text', '+ Add paragraph');
+    $('strengths-list').innerHTML = (data.strengths || []).map((s, i) => `<article>${del(`strengths.${i}`)}<div class="si">${svg(pick(s.title, STRENGTH_ICONS, 'strengths'))}</div><div>${f(`strengths.${i}.title`, 'h3')}${f(`strengths.${i}.text`, 'p')}</div></article>`).join('') + add('strengths', 'strength');
+    ['experience', 'projects', 'simulations', 'education', 'leadership', 'volunteering'].forEach((k) => { $(`${k}-list`).innerHTML = entries(k); });
+    $('awards-list').innerHTML = (data.awards || []).map((a, i) => `<li class="medal-${(/gold|silver|bronze/i.exec(plain(a.title)) || ['other'])[0].toLowerCase()}">${f(`awards.${i}.title`, 'b')}${f(`awards.${i}.year`, 'time')}${del(`awards.${i}`)}</li>`).join('') + `<li class="ed" style="border:0">${add('awards', 'award')}</li>`;
+    document.querySelectorAll('[data-p]').forEach((el) => { if (!el.closest('.dyn')) el.innerHTML = display(el.dataset.p); });
+    timeline(); chips(); applyFilter(); meta(); setEditable();
+  }
+
+  function meta() {
+    const n = plain(data.name);
+    const ini = n.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 3).join('').toUpperCase();
+    const mono = $('initials'), src = plain(data.photoUrl).trim();
+    if (src && mono.dataset.src !== src) {
+      mono.dataset.src = src;
+      const img = new Image();
+      img.alt = 'Photo of ' + n;
+      img.onload = () => { mono.textContent = ''; mono.appendChild(img); mono.classList.add('photo'); mono.removeAttribute('aria-hidden'); };
+      img.onerror = () => { mono.classList.remove('photo'); mono.textContent = ini; mono.setAttribute('aria-hidden', 'true'); };
+      img.src = src;
+    }
+    if (!src) { mono.dataset.src = ''; mono.classList.remove('photo'); mono.textContent = ini; }
+    else if (!mono.classList.contains('photo')) mono.textContent = ini;
+    document.title = n + ' · Portfolio';
+    const li = 'https://' + plain(data.linkedin).replace(/^https?:\/\//, '');
+    document.querySelectorAll('.js-mail').forEach((a) => { a.href = 'mailto:' + plain(data.email); });
+    document.querySelectorAll('.js-li').forEach((a) => { a.href = li; });
+    document.querySelectorAll('.js-cv').forEach((a) => { a.hidden = !data.resumeUrl; a.href = data.resumeUrl || '#'; });
+  }
+
+  function setEditable() {
+    document.querySelectorAll('[data-p]').forEach((el) => {
+      if (editing()) { el.setAttribute('contenteditable', 'plaintext-only'); if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true'; }
+      else el.removeAttribute('contenteditable');
+    });
+  }
+  function saveDraft() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function mode() {
+    const on = location.hash === '#edit';
+    document.body.classList.toggle('editing', on);
+    data = JSON.parse(JSON.stringify(CONTENT));
+    if (on) { try { const d = localStorage.getItem(KEY); if (d) data = JSON.parse(d); } catch (e) {} }
+    data.motivation = (data.motivation || []).map((m) => (typeof m === 'string' ? { title: '', text: m } : m));
+    render();
+  }
+
+  /* ---------- navigation, scroll-spy, back to top, reveal ---------- */
+  document.querySelectorAll('section.card[id] > h2').forEach((h) => { const k = h.parentElement.id; if (ICON[k]) h.insertAdjacentHTML('afterbegin', `<span class="ic">${svg(k)}</span>`); });
+  document.querySelectorAll('[data-navlist]').forEach((n) => { n.innerHTML = NAV.map(([id, t]) => `<a href="#${id}" data-nav="${id}">${t}</a>`).join(''); });
+  const spy = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      let id = e.target.id; if (id === 'simulations') id = 'experience';
+      document.querySelectorAll('[data-nav]').forEach((a) => { const on = a.dataset.nav === id; a.setAttribute('aria-current', String(on)); if (on && a.closest('.mnav')) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => spy.observe(s));
+  const rev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => rev.observe(el));
+  const topBtn = $('toTop');
+  window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 700), { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- editing ---------- */
+  document.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-p]');
+    if (!el || !editing()) return;
+    const p = el.dataset.p;
+    set(p, el.innerText.replace(/\n+/g, ' ').trim());
+    document.querySelectorAll(`[data-p="${p}"]`).forEach((o) => { if (o !== el) o.innerHTML = display(p); });
+    meta(); saveDraft();
+  });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-p]'); if (el && editing()) el.textContent = get(el.dataset.p) ?? ''; });
+  document.addEventListener('focusout', (e) => {
+    const el = e.target.closest('[data-p]'); if (!el || !editing()) return;
+    el.innerHTML = display(el.dataset.p);
+    if (/\.(dates|org|tags)$/.test(el.dataset.p)) { timeline(); chips(); applyFilter(); }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('[data-p]')) { e.preventDefault(); e.target.blur(); } });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-add]'), d = e.target.closest('[data-del]');
+    const chip = e.target.closest('.chip,.tag,.chip-clear'), bar = e.target.closest('[data-go]'), nav = e.target.closest('[data-nav]');
+    if (nav) { e.preventDefault(); $(nav.dataset.nav)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (a) {
+      const path = a.dataset.add; let arr = get(path);
+      if (!Array.isArray(arr)) { set(path, []); arr = get(path); }
+      const b = blanks[a.dataset.kind]; arr.push(typeof b === 'string' ? b : JSON.parse(JSON.stringify(b)));
+      saveDraft(); render(); return;
+    }
+    if (d) {
+      const ks = d.dataset.del.split('.'); const i = +ks.pop();
+      const arr = get(ks.join('.')); if (Array.isArray(arr)) arr.splice(i, 1);
+      saveDraft(); render(); return;
+    }
+    if (chip) {
+      const t = chip.classList.contains('chip-clear') ? '' : (chip.dataset.tag || '').toLowerCase();
+      active = !t || active === t ? null : t;
+      applyFilter();
+      if (chip.classList.contains('tag') && active) $('filter').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else if (active && window.innerWidth < 1000) $('fpanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (bar) {
+      const target = document.querySelector(`.entry[data-key="${bar.dataset.go}"]`);
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
+    }
+  });
+
+  function buildFile() {
+    const json = JSON.stringify(data, null, 2).replace(/<\//g, '<\\/');
+    return SRC.replace(/\/\*CONTENT\*\/[\s\S]*?\/\*END\*\//, () => '/*CONTENT*/' + json + '/*END*/');
+  }
+  const say = (t) => { document.querySelector('.bar-ed p').innerHTML = t; };
+  $('save').addEventListener('click', () => {
+    try {
+      const url = URL.createObjectURL(new Blob([buildFile()], { type: 'text/html' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      say('<b>Downloaded index.html.</b> Upload it to your GitHub repository to publish the changes.');
+    } catch (e) { say('Download was blocked here. Use <b>Copy HTML</b> instead.'); }
+  });
+  $('copyHtml').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildFile()); say('<b>Copied.</b> Paste it over index.html on GitHub and commit.'); }
+    catch (e) { say('Copy was blocked here. Try <b>Download updated file</b>.'); }
+  });
+  $('discard').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) {} data = JSON.parse(JSON.stringify(CONTENT)); render(); say('<b>Draft discarded.</b> Showing the published version.'); });
+  $('exit').addEventListener('click', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } mode(); });
+  window.addEventListener('hashchange', () => { if ((location.hash === '#edit') !== editing()) mode(); });
+  mode();
+}
+</script>
+</body>
+</html>
